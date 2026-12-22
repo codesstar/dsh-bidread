@@ -10,6 +10,7 @@ import { dirname, join, extname } from 'node:path'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { execFile } from 'node:child_process'
+import { requestRejection } from './request-auth.js'
 import { createStore, NotFound, Conflict } from './store.js'
 import { callModel, currentRoute, listProviders, listModels, lightEffort } from './llm.js'
 import { createTools } from './tools.js'
@@ -176,10 +177,10 @@ export function apply(ctx, config) {
   // 前缀路由不能带结尾斜杠：DSH 按 pathname === prefix 或以 prefix + '/' 开头来匹配
   ctx.effect(() => ctx.webServer.register({
     kind: 'prefix', path: PREFIX.replace(/\/$/, ''),
-    handler: (req, res) => {
-      // 和其他工作台一样：所有请求先过 DSH 的登录校验
-      const rejection = ctx.connection?.requestRejection?.(req)
-      if (!ctx.connection?.requestRejection || rejection !== undefined) return send(res, rejection || 403, { error: 'Authentication required' })
+    auth: 'required',
+    handler: (req, res, peer) => {
+      const rejection = requestRejection(ctx.connection, req, peer)
+      if (rejection !== undefined) return send(res, rejection, { error: 'Authentication required' })
       return handle(req, res).catch(e => {
         if (e instanceof NotFound) return send(res, 404, { error: 'not found: ' + e.message })
         if (e instanceof Conflict) return send(res, 409, { error: e.message })

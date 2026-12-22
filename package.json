@@ -1,6 +1,6 @@
 {
   "name": "dsh-bidread",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "招标文件解读工作台：上传一个招标项目的全套资料，解读项目速览、补遗变更、废标风险、评分办法和材料清单，每条结论都能点回原文核对。",
   "keywords": [
     "dsh",
@@ -58,10 +58,10 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.0.1 <5.0.0-0",
-    "@deepseek-ai/dsh-host-webserver": ">=0.1.5-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-client-connection": ">=0.1.5-rc.2 <0.3.0-0",
-    "@deepseek-ai/schemastery": ">=3.18.2 <4.0.0-0",
-    "@deepseek-ai/dsh-tools": ">=0.1.5-rc.2 <0.3.0-0"
+    "@deepseek-ai/cordis": ">=4.0.1 <5.0.0-0 || 4.2.0-alpha.2",
+    "@deepseek-ai/dsh-host-webserver": ">=0.1.5-rc.2 <0.3.0-0 || 0.2.3-alpha.3 || 0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-connection": ">=0.1.5-rc.2 <0.3.0-0 || 0.2.3-alpha.3 || 0.3.0-rc.2",
+    "@deepseek-ai/schemastery": ">=3.18.2 <4.0.0-0 || 3.20.0-alpha.2",
+    "@deepseek-ai/dsh-tools": ">=0.1.5-rc.2 <0.3.0-0 || 0.2.3-alpha.3 || 0.3.0-rc.2"
   }
 }
